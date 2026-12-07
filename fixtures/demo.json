@@ -259,5 +259,60 @@
       "valid": false,
       "reason": "revision_changed"
     }
+  },
+  {
+    "action": "hotline-open",
+    "data": {
+      "call_id": "H-1",
+      "query": "marsh",
+      "locale": "en-CA",
+      "fallback_locale": "fr",
+      "subtitle": "fr",
+      "region": "CA",
+      "purpose": "screening",
+      "start": "2027-02-12",
+      "end": "2027-02-15"
+    },
+    "expect": {
+      "status": "identified",
+      "identified_film": "reed-bank",
+      "candidate_count": 1
+    }
+  },
+  {
+    "action": "hotline-readback",
+    "data": {
+      "call_id": "H-1"
+    },
+    "expect": {
+      "recognized": true,
+      "claimable": true,
+      "claimable_languages": [
+        "fr"
+      ]
+    }
+  },
+  {
+    "action": "revoke-permission",
+    "data": {
+      "grant_id": "C-18",
+      "expected_version": 3,
+      "reference": "Withdraw 22"
+    },
+    "expect": {
+      "revoked": true
+    }
+  },
+  {
+    "action": "hotline-readback",
+    "data": {
+      "call_id": "H-1"
+    },
+    "expect": {
+      "recognized": true,
+      "identified_film": "reed-bank",
+      "claimable": false,
+      "claim_reason": "no_active_grant_for_window"
+    }
   }
 ]

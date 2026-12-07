@@ -1,9 +1,9 @@
 """Caption archivist operations and delivery checkpoints."""
-from . import catalog, languages, retrieval, rights
+from . import catalog, intake, languages, retrieval, rights
 
 
 def configure(db):
-    for definition in catalog.DDL + rights.DDL + languages.DDL:
+    for definition in catalog.DDL + rights.DDL + languages.DDL + intake.DDL:
         db.execute(definition)
     db.execute(
         """CREATE TABLE IF NOT EXISTS clearance(
@@ -149,4 +149,6 @@ ACTIONS = {
     "eligible-languages": retrieval.matching_languages, "reserve-delivery": reserve_delivery,
     "verify-delivery": verify_delivery, "revocation-report": revoke_report,
     "expiry-report": expiry_report, "authorized-count": retrieval.authorized_count,
+    "hotline-open": intake.open_call, "hotline-answer": intake.answer_call,
+    "hotline-readback": intake.readback_call,
 }

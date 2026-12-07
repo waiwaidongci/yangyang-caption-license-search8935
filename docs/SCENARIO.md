@@ -21,3 +21,7 @@
 | 15 | `record-permission` | permission_version |
 | 16 | `search-captions` | matched_assets |
 | 17 | `verify-delivery` | valid, reason |
+| 18 | `hotline-open` | status, identified_film |
+| 19 | `hotline-readback` | recognized, claimable |
+| 20 | `revoke-permission` | revoked |
+| 21 | `hotline-readback` | recognized, identified_film, claimable |
